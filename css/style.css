@@ -380,6 +380,12 @@ code {
   display: flex;
   align-items: center;
   gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.header-actions .btn-sm {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .menu-toggle {
@@ -1383,6 +1389,196 @@ code {
 }
 
 
+/* --- LOGOS INTERACTIVOS DE EMPRESAS E INSTITUCIONES (Monocromo -> Color en hover/tap) --- */
+.company-logos-showcase {
+  padding: 1.75rem 1.85rem;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.company-logos-header {
+  text-align: center;
+  margin-bottom: 1.35rem;
+}
+
+.company-logos-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+
+.company-logos-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.company-logos-hint {
+  margin-top: 0.3rem;
+}
+
+.company-logos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.company-logo-tile {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.15rem 0.9rem 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.3s ease,
+              background-color 0.3s ease,
+              box-shadow 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.company-logo-media {
+  width: 100%;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.7rem;
+  padding: 0.25rem 0.4rem;
+}
+
+.company-logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: grayscale(100%) contrast(0.92) brightness(1.08);
+  opacity: 0.62;
+  transition: filter 0.38s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.38s ease,
+              transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.company-logo-img.logo-ug {
+  max-height: 72px;
+}
+
+.company-logo-img.logo-bq {
+  max-height: 66px;
+}
+
+.company-logo-img.logo-wide {
+  max-height: 54px;
+}
+
+.company-logo-caption {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.25;
+  transition: color 0.3s ease;
+}
+
+.company-logo-sub {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--text-faint);
+  margin-top: 0.2rem;
+  transition: color 0.3s ease;
+}
+
+/* Estado a color: al pasar el cursor (desktop), foco de teclado o tap activo (móvil) */
+.company-logo-tile:hover,
+.company-logo-tile:focus-visible,
+.company-logo-tile.is-colored {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(56, 189, 248, 0.42);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 20px rgba(56, 189, 248, 0.14);
+  outline: none;
+}
+
+.company-logo-tile:hover .company-logo-img,
+.company-logo-tile:focus-visible .company-logo-img,
+.company-logo-tile.is-colored .company-logo-img {
+  filter: grayscale(0%) contrast(1.04) brightness(1.05);
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.company-logo-tile:hover .company-logo-caption,
+.company-logo-tile:focus-visible .company-logo-caption,
+.company-logo-tile.is-colored .company-logo-caption {
+  color: var(--text-primary);
+}
+
+.company-logo-tile:hover .company-logo-sub,
+.company-logo-tile:focus-visible .company-logo-sub,
+.company-logo-tile.is-colored .company-logo-sub {
+  color: var(--accent-cyan);
+}
+
+/* Acentos sutiles de marca cuando el logotipo se ilumina a color */
+.company-logo-tile[data-brand="ug"]:hover,
+.company-logo-tile[data-brand="ug"].is-colored {
+  border-color: rgba(245, 197, 66, 0.55);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 22px rgba(245, 197, 66, 0.18);
+}
+
+.company-logo-tile[data-brand="curfimex"]:hover,
+.company-logo-tile[data-brand="curfimex"].is-colored {
+  border-color: rgba(59, 130, 246, 0.55);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 22px rgba(37, 99, 235, 0.22);
+}
+
+.company-logo-tile[data-brand="amgage"]:hover,
+.company-logo-tile[data-brand="amgage"].is-colored {
+  border-color: rgba(244, 63, 94, 0.55);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 22px rgba(225, 29, 72, 0.2);
+}
+
+.company-logo-tile[data-brand="bq"]:hover,
+.company-logo-tile[data-brand="bq"].is-colored {
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 22px rgba(16, 185, 129, 0.18);
+}
+
+@media (max-width: 960px) {
+  .company-logos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .company-logos-showcase {
+    padding: 1.25rem 1rem;
+  }
+
+  .company-logo-tile {
+    padding: 0.95rem 0.65rem 0.85rem;
+  }
+
+  .company-logo-media {
+    height: 62px;
+    margin-bottom: 0.5rem;
+  }
+
+  .company-logo-caption {
+    font-size: 0.78rem;
+  }
+}
+
+
 /* ==================== 8 & 17. INVESTIGACIÓN Y SPONSORSHIP ==================== */
 .research-projects-grid {
   display: grid;
@@ -1828,55 +2024,90 @@ code {
   letter-spacing: 0.04em;
 }
 
-/* --- REACTOR TRIANGULAR (MARK IV / VI - IRON MAN 2 PROP) --- */
+/* --- REACTOR TRIANGULAR 3D (MARK IV / VI - MODELO WEBGL INTERACTIVO) --- */
 .triangular-reactor-visual {
   position: relative;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
+  width: 100%;
+  max-width: 320px;
+  height: 260px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  cursor: grab;
   flex-shrink: 0;
-  box-shadow: 0 0 35px rgba(2, 132, 199, 0.35), inset 0 0 25px rgba(2, 132, 199, 0.25);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  box-shadow: 0 10px 34px rgba(15, 38, 128, 0.32), inset 0 0 28px rgba(37, 99, 235, 0.16);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
   user-select: none;
-  background: #020617;
+  touch-action: none;
+  background: #060b16;
   overflow: hidden;
 }
 
 .triangular-reactor-visual:hover {
-  transform: scale(1.03);
-  box-shadow: 0 0 50px rgba(56, 189, 248, 0.55), inset 0 0 35px rgba(56, 189, 248, 0.4);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.42), inset 0 0 32px rgba(56, 189, 248, 0.22);
 }
 
-.triangular-reactor-svg {
+.triangular-reactor-visual.is-dragging {
+  cursor: grabbing;
+}
+
+.triangular-reactor-canvas {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-/* Transiciones suaves en las cámaras ópticas y LEDs */
-#tri-outer-windows-glow,
-#tri-channel-glow,
-#tri-core-glow,
-.tri-led-pt {
-  transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease;
+.reactor-3d-hud {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  top: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  pointer-events: none;
+  z-index: 3;
 }
 
-/* Modos de iluminación */
-.tri-layer-off {
-  opacity: 0.08 !important;
-  filter: none !important;
+.reactor-3d-hint {
+  font-size: 0.62rem;
+  white-space: nowrap;
+  color: rgba(203, 213, 225, 0.86);
+  background: rgba(6, 11, 22, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 999px;
+  padding: 0.18rem 0.55rem;
+  letter-spacing: 0.015em;
 }
 
-.tri-layer-on {
-  opacity: 1 !important;
+.reactor-3d-reset-btn {
+  pointer-events: auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  background: rgba(6, 11, 22, 0.78);
+  color: #bae6fd;
+  font-size: 0.82rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.tri-layer-dim {
-  opacity: 0.28 !important;
+.reactor-3d-reset-btn:hover {
+  background: rgba(37, 99, 235, 0.45);
+  border-color: var(--accent-cyan);
+  color: #ffffff;
+  transform: rotate(-35deg);
 }
 
 /* Display de modo activo e indicador */
@@ -2242,9 +2473,19 @@ code {
    29. RESPONSIVE DESIGN — TABLETS (iPad / Android) & SMARTPHONES
    ========================================================================== */
 
-/* --- 1. TABLETS LANDSCAPE & LAPTOPS COMPACTAS (<= 1140px) ---
-   Activamos el menú desplegable táctil para evitar que los 9 enlaces choquen en tablets */
-@media (max-width: 1140px) {
+/* --- 1. TABLETS LANDSCAPE & LAPTOPS COMPACTAS (<= 1180px) ---
+   Activamos el menú desplegable táctil para evitar que los 9 enlaces choquen con las acciones */
+@media (max-width: 1260px) and (min-width: 1181px) {
+  .nav-list {
+    gap: 0.8rem;
+  }
+
+  .nav-link {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 1180px) {
   .nav-desktop { display: none; }
   .menu-toggle { display: flex; }
 
@@ -2351,6 +2592,71 @@ code {
   .container {
     padding-left: 1rem;
     padding-right: 1rem;
+  }
+
+  /* Ajuste compacto del header móvil para que Seminario, CV y Menú no se desborden */
+  .header-content {
+    gap: 0.45rem;
+  }
+
+  .brand-logo {
+    gap: 0.45rem;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .brand-symbol {
+    width: 32px;
+    height: 32px;
+    font-size: 0.84rem;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .brand-info {
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-size: 0.86rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 0.56rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .header-actions {
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .header-actions .btn-sm {
+    font-size: 0.74rem;
+    padding: 0.32rem 0.55rem;
+    min-height: 36px;
+    gap: 0.28rem;
+  }
+
+  .header-actions .btn-sm .icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .menu-toggle {
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+    flex-shrink: 0;
+  }
+
+  .menu-toggle .bar {
+    width: 18px;
   }
 
   .section {
@@ -2557,9 +2863,13 @@ code {
     padding: 1.1rem 0.75rem;
   }
 
-  .neopixel-ring-visual,
-  .triangular-reactor-visual {
+  .neopixel-ring-visual {
     transform: scale(0.9);
+  }
+
+  .triangular-reactor-visual {
+    height: 225px;
+    max-width: 100%;
   }
 
   .proto-pipeline {
@@ -2609,19 +2919,98 @@ code {
   }
 }
 
-/* --- 4. PANTALLAS MUY PEQUEÑAS (<= 360px) --- */
+/* --- 3.5. SMARTPHONES COMPACTOS (<= 440px) --- */
+@media (max-width: 440px) {
+  .brand-sub {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 0.84rem;
+  }
+
+  .header-actions {
+    gap: 0.3rem;
+  }
+
+  .header-actions .btn-sm {
+    font-size: 0.72rem;
+    padding: 0.28rem 0.48rem;
+    min-height: 34px;
+  }
+
+  .menu-toggle {
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+  }
+}
+
+/* --- 4. PANTALLAS MUY PEQUEÑAS (<= 380px y <= 350px) --- */
+@media (max-width: 380px) {
+  .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .header-content {
+    gap: 0.35rem;
+  }
+
+  .brand-logo {
+    gap: 0.38rem;
+  }
+
+  .brand-symbol {
+    width: 30px;
+    height: 30px;
+    font-size: 0.78rem;
+  }
+
+  .brand-name {
+    font-size: 0.8rem;
+  }
+
+  .header-actions {
+    gap: 0.25rem;
+  }
+
+  .header-actions .btn-sm {
+    font-size: 0.69rem;
+    padding: 0.26rem 0.42rem;
+    min-height: 32px;
+    gap: 0.22rem;
+  }
+
+  .header-actions .btn-sm .icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .menu-toggle {
+    width: 34px;
+    height: 34px;
+    padding: 6px;
+  }
+
+  .menu-toggle .bar {
+    width: 17px;
+  }
+}
+
 @media (max-width: 360px) {
   .stats-grid {
     grid-template-columns: 1fr;
   }
 
-  .brand-sub {
-    display: none;
-  }
-
-  .neopixel-ring-visual,
-  .triangular-reactor-visual {
+  .neopixel-ring-visual {
     transform: scale(0.82);
+  }
+}
+
+@media (max-width: 340px) {
+  .brand-info {
+    display: none;
   }
 }
 

@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyEmail();
   initContactForm();
   initCVHandler();
+  initCompanyLogosInteraction();
   initBackToTop();
   updateCurrentYear();
 });
@@ -657,241 +658,9 @@ function initCircularReactor() {
  * Incluye la animación programada en Tinkercad con 3 repeticiones de onda expansiva y encendido permanente.
  */
 function initTriangularReactor() {
-  const container = document.getElementById('triangular-reactor-demo');
-  const coreGlow = document.getElementById('tri-core-glow');
-  const channelGlow = document.getElementById('tri-channel-glow');
-  const outerGlow = document.getElementById('tri-outer-windows-glow');
-  const centerLedPt = document.getElementById('led-center-0');
-  const triLedPts = document.querySelectorAll('#tri-neopixels-layer .tri-led-pt[id^="led-tri-"]');
-  const ringLedPts = document.querySelectorAll('#tri-neopixels-layer .tri-led-pt[id^="led-ring-"]');
-  const modeBadge = document.getElementById('triangular-mode-badge');
-  const triggerIgnitionBtn = document.getElementById('btn-trigger-triangular-ignition');
-  const toggleModeBtn = document.getElementById('btn-toggle-triangular-mode');
-
-  if (!container || !coreGlow || !channelGlow || !outerGlow) return;
-
-  const RING_COUNT = 24;
-
-  // Funciones de control de capas de LEDs y difusores
-  function setCenter(on, color = '#ffffff') {
-    if (on) {
-      coreGlow.classList.remove('tri-layer-off');
-      coreGlow.classList.add('tri-layer-on');
-      if (centerLedPt) {
-        centerLedPt.setAttribute('fill', color);
-        centerLedPt.setAttribute('opacity', '1');
-      }
-    } else {
-      coreGlow.classList.remove('tri-layer-on');
-      coreGlow.classList.add('tri-layer-off');
-      if (centerLedPt) {
-        centerLedPt.setAttribute('opacity', '0.08');
-      }
-    }
+  if (typeof window.initArcReactorMark4_3D === 'function') {
+    window.initArcReactorMark4_3D();
   }
-
-  function setTriangle(on, color = '#bae6fd') {
-    if (on) {
-      channelGlow.classList.remove('tri-layer-off');
-      channelGlow.classList.add('tri-layer-on');
-      triLedPts.forEach((pt) => {
-        pt.setAttribute('fill', color);
-        pt.setAttribute('opacity', '1');
-      });
-    } else {
-      channelGlow.classList.remove('tri-layer-on');
-      channelGlow.classList.add('tri-layer-off');
-      triLedPts.forEach((pt) => {
-        pt.setAttribute('opacity', '0.08');
-      });
-    }
-  }
-
-  function setRing(on, color = '#bae6fd') {
-    if (on) {
-      outerGlow.classList.remove('tri-layer-off');
-      outerGlow.classList.add('tri-layer-on');
-      ringLedPts.forEach((pt) => {
-        pt.setAttribute('fill', color);
-        pt.setAttribute('opacity', '1');
-      });
-    } else {
-      outerGlow.classList.remove('tri-layer-on');
-      outerGlow.classList.add('tri-layer-off');
-      ringLedPts.forEach((pt) => {
-        pt.setAttribute('opacity', '0.08');
-      });
-    }
-  }
-
-  function setAll(on) {
-    setCenter(on);
-    setTriangle(on);
-    setRing(on);
-  }
-
-  // Modos de operación continuo
-  const triModes = [
-    { id: 'stable', name: 'Núcleo Estable (Nuevo Elemento)', dot: 'dot-blue' },
-    { id: 'vortex', name: 'Flujo de Plasma Perimetral (Vórtice)', dot: 'dot-cyan' },
-    { id: 'resonance', name: 'Resonancia Trifásica Continua', dot: 'dot-emerald' },
-    { id: 'unibeam', name: 'Sobrecarga Repulsora (Unibeam Max)', dot: 'dot-amber' }
-  ];
-
-  let currentTriModeIndex = 0;
-  let isIgniting = false;
-  let loopTimer = null;
-  let tick = 0;
-
-  function updateTriBadge(text, dotClass) {
-    if (!modeBadge) return;
-    const dot = dotClass || triModes[currentTriModeIndex].dot;
-    const title = text || `Estado: ${triModes[currentTriModeIndex].name}`;
-    modeBadge.innerHTML = `<span class="indicator-dot ${dot}"></span><span class="mode-text">${title}</span>`;
-  }
-
-  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-  /**
-   * SECUENCIA DE IGNICIÓN (3 ONDAS EXPANSIVAS DE TINKERCAD)
-   * 1. Centro -> Triángulo -> Aro (3 repeticiones)
-   * 2. Encendido final permanente
-   */
-  async function runIgnitionSequence() {
-    if (isIgniting) return;
-    isIgniting = true;
-    if (loopTimer) clearInterval(loopTimer);
-
-    // Apagar todos antes de comenzar
-    setAll(false);
-    updateTriBadge('Iniciando ignición de nuevo elemento...', 'dot-amber');
-
-    for (let ciclo = 1; ciclo <= 3; ciclo++) {
-      updateTriBadge(`Ignición: Onda ${ciclo} de 3 (Centro → Triángulo → Aro)...`, 'dot-amber');
-
-      // 1. Encender desde el centro hacia afuera
-      setCenter(true, '#ffffff');
-      await sleep(200);
-
-      setTriangle(true, '#bae6fd');
-      await sleep(200);
-
-      setRing(true, '#38bdf8');
-      await sleep(350); // Pausa con todos encendidos
-
-      // 2. Apagar desde el centro hacia afuera
-      setCenter(false);
-      await sleep(150);
-
-      setTriangle(false);
-      await sleep(150);
-
-      setRing(false);
-      await sleep(300); // Pausa antes de la siguiente onda
-    }
-
-    // 3. Encendido final tras los 3 ciclos: permanecen encendidos permanentemente
-    updateTriBadge('¡Sincronización completa! Encendido definitivo...', 'dot-cyan');
-    setCenter(true, '#ffffff');
-    await sleep(150);
-    setTriangle(true, '#bae6fd');
-    await sleep(150);
-    setRing(true, '#38bdf8');
-
-    isIgniting = false;
-    currentTriModeIndex = 0; // Núcleo Estable
-    updateTriBadge('Estado: Núcleo Estable (Nuevo Elemento Activo)', 'dot-blue');
-    showToast('⚡ ¡Ignición completada! 33 LEDs sincronizados y activos.');
-    startContinuousLoop();
-  }
-
-  function renderTriContinuous() {
-    if (isIgniting) return;
-    tick++;
-    const mode = triModes[currentTriModeIndex].id;
-
-    if (mode === 'stable') {
-      // Brillo continuo con sutil vibración de energía del nuevo elemento
-      const pulse = Math.sin(tick * 0.08) * 0.12 + 0.88;
-      coreGlow.style.opacity = `${pulse.toFixed(2)}`;
-      channelGlow.style.opacity = `${(pulse * 0.95).toFixed(2)}`;
-      outerGlow.style.opacity = '1';
-    } else if (mode === 'vortex') {
-      // Vórtice perimetral rápido en los 24 LEDs del aro exterior
-      const head = tick % RING_COUNT;
-      const tail = 7;
-      ringLedPts.forEach((pt, idx) => {
-        let isTail = false;
-        for (let t = 0; t < tail; t++) {
-          const target = (head - t + RING_COUNT) % RING_COUNT;
-          if (idx === target) {
-            const ratio = (tail - t) / tail;
-            pt.setAttribute('opacity', `${ratio.toFixed(2)}`);
-            pt.setAttribute('fill', '#ffffff');
-            isTail = true;
-            break;
-          }
-        }
-        if (!isTail) {
-          pt.setAttribute('opacity', '0.2');
-          pt.setAttribute('fill', '#38bdf8');
-        }
-      });
-
-      const triGlow = (Math.sin(tick * 0.15) + 1) * 0.35 + 0.3;
-      channelGlow.style.opacity = `${triGlow.toFixed(2)}`;
-      coreGlow.style.opacity = '1';
-    } else if (mode === 'resonance') {
-      // Onda continua de resonancia: Centro -> Triángulo -> Aro
-      const phase = Math.floor((tick / 8) % 3);
-      setCenter(phase === 0, '#ffffff');
-      setTriangle(phase === 1, '#bae6fd');
-      setRing(phase === 2, '#38bdf8');
-    } else if (mode === 'unibeam') {
-      // Sobrecarga repulsora máxima (blanco brillante y halo de gran intensidad)
-      const flash = (Math.sin(tick * 0.2) + 1) * 0.35 + 0.65;
-      coreGlow.style.opacity = `${(flash * 1.2).toFixed(2)}`;
-      channelGlow.style.opacity = `${flash.toFixed(2)}`;
-      outerGlow.style.opacity = `${flash.toFixed(2)}`;
-    }
-  }
-
-  function startContinuousLoop() {
-    if (loopTimer) clearInterval(loopTimer);
-    loopTimer = setInterval(renderTriContinuous, 35);
-  }
-
-  function cycleTriMode() {
-    if (isIgniting) return;
-    currentTriModeIndex = (currentTriModeIndex + 1) % triModes.length;
-    setAll(true);
-    updateTriBadge();
-    showToast(`Reactor Triangular: ${triModes[currentTriModeIndex].name}`);
-  }
-
-  container.addEventListener('click', () => {
-    if (isIgniting) return;
-    runIgnitionSequence();
-  });
-
-  if (triggerIgnitionBtn) {
-    triggerIgnitionBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      runIgnitionSequence();
-    });
-  }
-
-  if (toggleModeBtn) {
-    toggleModeBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      cycleTriMode();
-    });
-  }
-
-  // Iniciar en modo estable con todos los 33 LEDs y difusores activos
-  setAll(true);
-  updateTriBadge();
-  startContinuousLoop();
 }
 
 /**
@@ -1051,6 +820,7 @@ function showToast(message) {
     toast.classList.remove('show');
   }, 3400);
 }
+window.showToast = showToast;
 
 /**
  * 13. AÑO ACTUAL EN FOOTER
@@ -1060,4 +830,40 @@ function updateCurrentYear() {
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
   }
+}
+
+/**
+ * 14. LOGOS INTERACTIVOS DE EMPRESAS E INSTITUCIONES (Tap en móvil + Hover en escritorio)
+ */
+function initCompanyLogosInteraction() {
+  const grid = document.getElementById('company-logos-grid');
+  if (!grid) return;
+
+  const tiles = grid.querySelectorAll('.company-logo-tile');
+  if (!tiles.length) return;
+
+  tiles.forEach((tile) => {
+    tile.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasActive = tile.classList.contains('is-colored');
+      tiles.forEach((other) => {
+        other.classList.remove('is-colored');
+        other.setAttribute('aria-pressed', 'false');
+      });
+      if (!wasActive) {
+        tile.classList.add('is-colored');
+        tile.setAttribute('aria-pressed', 'true');
+      }
+    });
+  });
+
+  // Al tocar fuera de la rejilla, los logotipos regresan suavemente a monocromo
+  document.addEventListener('click', (e) => {
+    if (!grid.contains(e.target)) {
+      tiles.forEach((tile) => {
+        tile.classList.remove('is-colored');
+        tile.setAttribute('aria-pressed', 'false');
+      });
+    }
+  });
 }
